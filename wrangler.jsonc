@@ -1,0 +1,18 @@
+// kimbbob.xyz 안내 페이지 (Cloudflare Workers + 정적 파일)
+// 배포: 이 폴더에서 deploy.bat 더블클릭 (또는 npx wrangler deploy)
+{
+  "name": "kimbbob-home",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // 같은 계정의 다른 Worker(recruit-test)와 터널 주소를 일반 인터넷 경로로 확인하게 한다
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "kimbbob.xyz", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

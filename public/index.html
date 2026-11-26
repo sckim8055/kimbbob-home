@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kimbbob.xyz — 개발 중인 서비스 모음</title>
+<meta name="description" content="개발 중인 서비스(시계열 예측, 재고관리, 술장터, 채용정보, 영수증 정산 등)의 바로가기·사용 방법·시연 계정">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top"><div class="inner">
+  <a class="brand" href="/">kimbbob<span>.xyz</span></a>
+  <nav>
+    <a href="/guides/tsp.html">시계열 예측</a>
+    <a href="/guides/stck.html">재고관리</a>
+    <a href="/guides/sool.html">술장터</a>
+    <a href="/guides/recruit.html">채용정보</a>
+    <a href="/guides/receipt.html">영수증 정산</a>
+    <a href="/guides/sca.html">강의 실습</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>개발 중인 서비스를 한곳에서 둘러보세요</h1>
+    <p>아래 서비스들은 모두 <b>시험 중</b>입니다. 카드의 <b>바로가기</b>로 들어가 보고, <b>사용 방법</b>에서 화면 하나하나의 뜻과 따라 해 볼 순서를 확인하세요. 시연 계정이 있는 서비스는 카드에 적혀 있습니다.</p>
+  </section>
+
+  <div class="notice">
+    <b>먼저 알아 두세요.</b>
+    대부분의 서비스는 개발자의 노트북에서 돌아갑니다. 노트북이 꺼져 있으면 카드에 <span class="badge st-down">○ 지금 꺼짐</span>으로 표시되고 들어가지지 않습니다.
+    모든 데이터는 <b>지어낸 시험용 자료</b>이며, 시연 계정은 여러 사람이 함께 쓰므로 다른 사람이 바꿔 놓은 내용이 보일 수 있습니다. <b>실제 개인정보·결제 정보는 넣지 마세요.</b>
+  </div>
+
+  <h2 class="section">바로 써 볼 수 있는 서비스</h2>
+  <p class="section-sub">브라우저로 들어가서 시연 계정이나 본인 이메일로 써 볼 수 있습니다.</p>
+  <div class="grid">
+
+    <article class="card">
+      <h3>시계열 예측 · ETF 매매 시뮬레이션 <span class="badge st-wait" data-status="tsp">확인 중</span></h3>
+      <div class="sub">TimeSeriesPredict · tsp.kimbbob.xyz</div>
+      <p>반도체 ETF 값이 오를지 내릴지 "맞히는 방법"을 여러 모델로 만들어, 정말 잘 맞히는지 아니면 운이 좋았을 뿐인지를 공정하게 겨루게 하는 연구 도구입니다.</p>
+      <div class="acct"><table>
+        <tr><td>계정</td><td>필요 없음 — 결과·변수 사전·도움말을 누구나 볼 수 있습니다</td></tr>
+        <tr><td>제한</td><td>실험 실행·데이터 가져오기는 운영자 암호가 필요합니다</td></tr>
+      </table></div>
+      <div class="links">
+        <a class="btn primary" href="https://tsp.kimbbob.xyz/" target="_blank" rel="noopener">바로가기</a>
+        <a class="btn ghost" href="/guides/tsp.html">사용 방법</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>IT 자산 재고관리 <span class="badge st-wait" data-status="stck">확인 중</span></h3>
+      <div class="sub">StockMgmt · stck.kimbbob.xyz</div>
+      <p>여러 회사가 함께 쓰는 IT 자산(노트북·모니터 등)과 주변기기 재고관리 서비스입니다. 자산 이력, 직원 배정, 재고 한계 알림, 엑셀 업로드, 한국어·영어·중국어 화면을 지원합니다.</p>
+      <div class="acct"><table class="ids">
+        <tr><th>기업코드</th><th colspan="2"><code>DEMO</code> <button class="copy" data-copy="DEMO">복사</button></th></tr>
+        <tr><th>역할</th><th>로그인 ID</th><th>비밀번호</th></tr>
+        <tr><td>조회 전용</td><td><code>viewer</code> <button class="copy" data-copy="viewer">복사</button></td><td><code>Demo-2026-View</code> <button class="copy" data-copy="Demo-2026-View">복사</button></td></tr>
+        <tr><td>재고 담당</td><td><code>staff</code> <button class="copy" data-copy="staff">복사</button></td><td><code>Demo-2026-Stock</code> <button class="copy" data-copy="Demo-2026-Stock">복사</button></td></tr>
+        <tr><td>재고 관리자</td><td><code>manager</code> <button class="copy" data-copy="manager">복사</button></td><td><code>Demo-2026-Lead</code> <button class="copy" data-copy="Demo-2026-Lead">복사</button></td></tr>
+        <tr><td>기업 관리자</td><td><code>demoadmin</code> <button class="copy" data-copy="demoadmin">복사</button></td><td><code>Demo-2026-Head</code> <button class="copy" data-copy="Demo-2026-Head">복사</button></td></tr>
+      </table>
+      <p class="hint" style="margin:6px 0 0;font-size:13px">시연용 가상 회사 "데모상사"의 자료만 보이고 바꿀 수 있습니다.</p></div>
+      <div class="links">
+        <a class="btn primary" href="https://stck.kimbbob.xyz/login" target="_blank" rel="noopener">바로가기</a>
+        <a class="btn ghost" href="/guides/stck.html">사용 방법</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>술장터 (멀티셀러 쇼핑몰) <span class="badge st-wait" data-status="sool">확인 중</span></h3>
+      <div class="sub">alcohal-shop · sool.kimbbob.xyz</div>
+      <p>전통주·원재료·양조 기구·술잔·체험 수업을 여러 판매자가 파는 장터형 쇼핑몰입니다. 구매자·판매자·운영자 화면을 모두 체험할 수 있습니다.</p>
+      <div class="acct"><table>
+        <tr><td>구매자</td><td><code>buyer@test.local</code> <button class="copy" data-copy="buyer@test.local">복사</button></td></tr>
+        <tr><td>판매자</td><td><code>brewery@test.local</code> <button class="copy" data-copy="brewery@test.local">복사</button></td></tr>
+        <tr><td>운영자</td><td><code>admin@test.local</code> <button class="copy" data-copy="admin@test.local">복사</button></td></tr>
+        <tr><td>비밀번호</td><td><code>test1234</code> (모두 같음) <button class="copy" data-copy="test1234">복사</button></td></tr>
+      </table></div>
+      <div class="links">
+        <a class="btn primary" href="https://sool.kimbbob.xyz/" target="_blank" rel="noopener">바로가기</a>
+        <a class="btn ghost" href="/guides/sool.html">사용 방법 · 계정 전체</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>중국기업 한국 채용정보 <span class="badge st-wait" data-status="recruit">확인 중</span></h3>
+      <div class="sub">Recruit · recruit.kimbbob.xyz (테스트 서버)</div>
+      <p>한국에 진출한 중국기업의 채용 공고를 모아 보여 주는 채용정보 사이트입니다. 기업은 중국어로 공고를 쓰고, 구직자는 한국어로 읽고 직접 지원합니다.</p>
+      <div class="acct"><table>
+        <tr><td>시연 계정</td><td>로그인 화면 아래 <b>시연 계정으로 둘러보기</b>의 버튼을 누르면 바로 들어갑니다(아이디·비밀번호 없음)</td></tr>
+        <tr><td>역할</td><td>구직자 2 (지원 내역 있음 / 처음 시작) · 기업 담당자 3 (한국 법인 / 중국 본사 소속 / 확인 전 기업)</td></tr>
+        <tr><td>주의</td><td>기업·공고·이력서는 모두 지어낸 예시입니다. 본인 이메일로 인증코드를 받아 가입해 볼 수도 있습니다</td></tr>
+      </table></div>
+      <div class="links">
+        <a class="btn primary" href="https://recruit.kimbbob.xyz/" target="_blank" rel="noopener">바로가기</a>
+        <a class="btn ghost" href="/guides/recruit.html">사용 방법</a>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="section">안내만 있는 서비스</h2>
+  <p class="section-sub">웹 화면이 없거나, 실제 데이터와 연결돼 있거나, 아직 공개할 준비가 안 된 서비스입니다. 무엇을 하는지와 쓰는 방법만 소개합니다.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>영수증 정산 자동화 <span class="badge tag ok">운영 중</span></h3>
+      <div class="sub">receipt-ledger</div>
+      <p>카카오톡·텔레그램 단톡방에 올린 영수증 사진을 AI가 읽어 금액·가게·날짜를 뽑고, 구글 시트 장부와 팀·개인별 시트에 자동으로 기록합니다.</p>
+      <div class="links"><a class="btn ghost" href="/guides/receipt.html">사용 방법</a></div>
+    </article>
+    <article class="card">
+      <h3>영수증 정산 SaaS <span class="badge tag warn">공개 전</span></h3>
+      <div class="sub">saas-receipt-ledger</div>
+      <p>영수증 정산을 여러 회사가 함께 쓰는 서비스로 만든 판입니다. 텔레그램 봇 하나로 여러 회사의 방을 받고, 회사마다 자기 구글 시트에 기록합니다. 서버는 돌고 있지만 로그인 보안 설정을 마친 뒤 외부에 공개합니다.</p>
+      <div class="links"><a class="btn ghost" href="/guides/receipt.html#saas">소개 보기</a></div>
+    </article>
+    <article class="card">
+      <h3>압력기 시동 전류 이상 감지 실습 <span class="badge tag">강의용</span></h3>
+      <div class="sub">StartupCurrentAnomaly</div>
+      <p>공장 유압 프레스 전동기가 시동할 때의 전류 파형으로 평소와 다른 시동을 실시간으로 잡아내는 AI 실습입니다. 자료 만들기 → 학습 → 평가 → 실시간 적용까지 코드로 따라갑니다.</p>
+      <div class="links"><a class="btn ghost" href="/guides/sca.html">실습 안내</a></div>
+    </article>
+    <article class="card">
+      <h3>결제 플랫폼 <span class="badge tag warn">계획</span></h3>
+      <div class="sub">PaymentGateway</div>
+      <p>술장터에 붙일 결제 연동 서비스입니다. 아직 설계 단계로, 지금 술장터는 무통장 입금(가짜) 흐름으로만 주문을 처리합니다.</p>
+      <div class="links"><span class="btn disabled">준비 중</span></div>
+    </article>
+  </div>
+
+  <footer class="foot">
+    서비스 상태는 30초마다 새로 확인합니다. 문의·오류 제보는 운영자에게 연락해 주세요.
+  </footer>
+</main>
+<script src="/assets/site.js"></script>
+</body>
+</html>

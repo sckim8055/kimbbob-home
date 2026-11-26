@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영수증 정산 자동화 사용 방법 — kimbbob.xyz</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top"><div class="inner">
+  <a class="brand" href="/">kimbbob<span>.xyz</span></a>
+  <nav>
+    <a href="/guides/tsp.html">시계열 예측</a>
+    <a href="/guides/stck.html">재고관리</a>
+    <a href="/guides/sool.html">술장터</a>
+    <a href="/guides/recruit.html">채용정보</a>
+    <a href="/guides/receipt.html" aria-current="page">영수증 정산</a>
+    <a href="/guides/sca.html">강의 실습</a>
+  </nav>
+</div></header>
+<main class="wrap doc">
+<nav class="toc" data-auto></nav>
+<article class="article">
+  <h1>영수증 정산 자동화 (receipt-ledger)</h1>
+  <p class="lead">설치형 프로그램 · 공개 시연 없음</p>
+
+  <div class="notice info"><b>한 줄 요약.</b> 팀 단톡방(카카오톡 또는 텔레그램)에 올라온 영수증 사진을 AI(Gemini)가 읽어 <b>가게·날짜·금액·품목</b>을 뽑고, 구글 시트 <b>원장</b>과 팀장·팀원별 시트에 자동으로 기록합니다. 운영자가 하는 일은 대화 내보내기 하나뿐입니다.</div>
+  <div class="notice">실제 회계 장부와 연결되어 돌아가는 프로그램이라 공개 시연 계정은 없습니다. 아래는 도입했을 때 쓰는 방법입니다.</div>
+
+  <h2>무엇이 자동으로 되나</h2>
+  <ol class="steps">
+    <li>대화 내용에서 <b>누가 언제 어떤 사진을 올렸는지</b> 읽습니다.</li>
+    <li>사진마다 영수증인지 판정하고, 영수증이면 가게·날짜·합계·품목을 뽑습니다. 영수증이 아닌 사진은 "영수증아님"으로만 남깁니다.</li>
+    <li>같은 영수증이 두 번 올라오면 중복으로 거릅니다.</li>
+    <li>원본 사진을 드라이브에 보관하고, 시트에 <b>원본링크</b>와 함께 한 줄씩 기록합니다.</li>
+    <li>카테고리를 규칙에 따라 자동으로 붙입니다(식비, 교통비 …).</li>
+    <li>팀별·개인별 시트를 갱신하고, 팀장이 표시한 지급 처리를 원장에 반영합니다.</li>
+  </ol>
+
+  <h2>평소 쓰는 방법 (카카오톡, 회당 2~3분)</h2>
+  <ol class="steps">
+    <li>PC 카카오톡에서 팀 방을 엽니다 → 메뉴(≡) → <b>대화 내용 → 대화 내보내기</b>(사진 포함 저장).</li>
+    <li>저장 위치를 감시 폴더의 팀 하위 폴더로 고릅니다. 예: <code>…\영수증\1팀\</code>. <b>하위 폴더 이름이 곧 팀 이름</b>이 되어 시트의 팀 열에 들어갑니다.</li>
+    <li><code>run.bat</code>(한 번 처리)을 더블클릭하거나, <code>watch.bat</code>(폴더를 계속 지켜보다 내보내기 1분 뒤 자동 처리)을 켜 둡니다.</li>
+    <li>처음 2주는 <b>시험 모드</b>로 돌립니다. 시트에 쓰지 않고 "기록 예정 내용" CSV 만 만들어, 결과를 믿을 만한지 먼저 확인합니다.</li>
+  </ol>
+
+  <h2>텔레그램 실시간 모드 (선택)</h2>
+  <p>카톡 내보내기 대신 텔레그램 방에 올리면 <b>올리는 즉시</b> 기록되고 방에 결과가 답장으로 옵니다.</p>
+  <ol class="steps">
+    <li>BotFather 로 봇을 만들고 <code>/setprivacy</code> 를 Disable 로 바꾼 뒤 팀 방들에 봇을 초대합니다.</li>
+    <li>방마다 아무 메시지를 하나 보내고 <code>telegram-ids.bat</code> 으로 방 번호(chat_id)를 확인합니다.</li>
+    <li>설정 파일에 봇 토큰과 "방 번호 → 팀" 연결을 적습니다.</li>
+    <li><code>telegram.bat</code> 을 켜 둡니다. '사진'과 '파일(압축 안 한 이미지)' 전송 모두 처리하고, 처리 중 오류가 나도 사진을 따로 보관해 잃어버리지 않습니다.</li>
+  </ol>
+
+  <h2>역할별로 보는 곳</h2>
+  <table>
+    <tr><th>역할</th><th>보는 곳</th><th>하는 일</th></tr>
+    <tr><td>팀원</td><td>내 이름의 장부 시트(자동 공유)</td><td>단톡방에 영수증 올리기 → 내 청구·지급 여부 확인</td></tr>
+    <tr><td>팀장</td><td>팀 장부 시트(자동 공유)</td><td>청구 내역 확인 → 송금 → 상태를 <b>지급완료</b>로 바꾸고 지급일 기입(다음 실행 때 원장에 반영). 인정할 수 없는 건은 <b>반려</b></td></tr>
+    <tr><td>운영자</td><td>원장 스프레드시트</td><td>내보내기 실행, <b>확인필요</b> 건 정리, 회비 입금 기록, 팀 현황·월별 요약으로 전체 확인</td></tr>
+  </table>
+  <p>줄의 상태는 <code>지급대기</code> → (팀장 송금 후) <code>지급완료</code> / <code>반려</code> 입니다. 자동 추출이 불확실하면 <code>확인필요</code>가 되며, 비고의 사유와 원본링크를 보고 직접 <code>지급대기</code>로 바꾸면 됩니다.</p>
+
+  <h2>처음 한 번 준비하는 것 (약 30분)</h2>
+  <ol>
+    <li>Python 3.11 이상 설치("Add python.exe to PATH" 체크)와 프로그램 설치</li>
+    <li>Gemini API 키 발급</li>
+    <li>구글 인증 — 서비스 계정 권장(7일마다 다시 로그인할 필요 없음)</li>
+    <li>구글 드라이브 데스크톱(스트리밍 모드)</li>
+    <li>원장 스프레드시트 만들기 → 설정 파일 작성 → 초기화 실행 → 설정 탭 채우기</li>
+  </ol>
+  <p>다른 회사에 도입할 때는 따로 정리한 도입 가이드를 따르고, 배포용 묶음은 키 파일과 설정 파일이 자동으로 빠지도록 만들어집니다.</p>
+
+  <h2 id="saas">영수증 정산 SaaS (공개 전)</h2>
+  <p>위 프로그램을 <b>여러 회사가 함께 쓰는 서비스</b>로 만든 판입니다. 공개 전 보안 설정(로그인 방식)을 마무리하는 중이라 아직 열어 두지 않았습니다.</p>
+  <table>
+    <tr><th></th><th>설치형 (receipt-ledger)</th><th>SaaS</th></tr>
+    <tr><td>설치</td><td>회사 PC 마다</td><td>서버 하나(Docker)에 여러 회사</td></tr>
+    <tr><td>영수증 받기</td><td>카톡 내보내기 또는 회사별 텔레그램 봇</td><td>텔레그램 봇 <b>하나</b>로 여러 회사의 방을 받음. 방은 <code>/등록 코드</code>로 연결</td></tr>
+    <tr><td>설정</td><td>설정 파일 직접 편집</td><td>웹 화면(회사·팀·방·구성원·카테고리)</td></tr>
+    <tr><td>장부</td><td>구글 시트</td><td>회사마다 자기 구글 시트 그대로</td></tr>
+    <tr><td>사진 원본</td><td>구글 드라이브</td><td>서비스 저장소. 시트의 링크를 누르면 서버가 사진을 보여 줌</td></tr>
+    <tr><td>로그인</td><td>없음(PC 프로그램)</td><td>구글 계정으로 운영자·회사 관리자 화면</td></tr>
+  </table>
+
+  <footer class="foot"><a href="/">← 전체 서비스 목록</a></footer>
+</article>
+</main>
+<script src="/assets/site.js"></script>
+</body>
+</html>
