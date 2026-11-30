@@ -13,7 +13,9 @@ PC 가 꺼져 있어도 안내 페이지는 열리고, 각 서비스가 지금 �
 
 ## 올리기
 
-`deploy.bat` 더블클릭 (= `npx wrangler deploy`). 바꾼 뒤 다시 실행하면 바로 반영된다.
+`deploy.bat` 더블클릭. 처음 한 번은 이 폴더에 wrangler 를 설치(`npm ci`)하고, 이후에는 바로 `wrangler deploy` 한다. 바꾼 뒤 다시 실행하면 바로 반영된다.
+
+wrangler 는 `package.json` 에 버전을 고정해 이 폴더에만 설치한다 (다른 프로젝트 폴더에 기대지 않음). 작업 규칙은 `CLAUDE.md` 참고.
 
 ## 시연 계정 관리
 

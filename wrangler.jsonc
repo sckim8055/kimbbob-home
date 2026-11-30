@@ -1,5 +1,5 @@
 // kimbbob.xyz 안내 페이지 (Cloudflare Workers + 정적 파일)
-// 배포: 이 폴더에서 deploy.bat 더블클릭 (또는 npx wrangler deploy)
+// 배포: 이 폴더에서 deploy.bat 더블클릭 (이 폴더의 wrangler 사용, package.json)
 {
   "name": "kimbbob-home",
   "main": "src/index.js",
