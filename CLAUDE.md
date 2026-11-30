@@ -11,11 +11,13 @@ kimbbob.xyz 안내 페이지. 개발 중인 서비스들의 바로가기·사용
 | `public/assets/site.css`, `site.js` | 공통 스타일, 상태 표시·계정 복사·목차 자동 생성 |
 | `public/404.html` | 없는 주소 |
 | `src/index.js` | Worker. `/api/status` 가 `CHECKS` 의 주소를 확인해 30초 캐시로 돌려줌. 나머지는 정적 파일 |
-| `wrangler.jsonc` | Worker 설정. 사용자 지정 도메인 `kimbbob.xyz`. Cloudflare 가 빌드 때 읽으므로 지우지 말 것 |
+| `wrangler.jsonc` | Worker 설정. 사용자 지정 도메인 `kimbbob.xyz` |
+| `package.json` / `package-lock.json` | wrangler 를 이 폴더에 직접 설치 (다른 프로젝트에 기대지 않음) |
+| `deploy.bat` | 배포. 처음 실행 때 `npm ci` 로 wrangler 설치 후 `wrangler deploy` |
 
 ## 배포
-- GitHub `main` 에 push 하면 Cloudflare Workers Builds 가 자동 배포한다. PC 에 wrangler·node 설치 불필요 (package.json, deploy.bat 은 제거함).
-- Cloudflare 대시보드 > Workers > kimbbob-home > Settings > Builds 에서 저장소 연결이 되어 있어야 한다 (사용자가 1회 설정).
+- 사용자가 PC 에서 `deploy.bat` 을 더블클릭한다 (Cloudflare 로그인은 wrangler 가 브라우저로 처리).
+- node 는 `F:\works\node-v26.13.1-win-x64` 를 쓴다. `deploy.bat` 은 ASCII + CRLF 로 유지할 것 (UTF-8/LF 면 cmd 에서 깨짐).
 
 ## 지켜야 할 것
 - **이 페이지는 공개된다.** 시연 계정만 싣는다. 실제 고객 데이터(VOLVOL·SOLSOL 등), TSP 쓰기 비밀번호, `.env` 값은 절대 싣지 않는다.

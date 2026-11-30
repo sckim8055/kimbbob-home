@@ -1,5 +1,5 @@
 // kimbbob.xyz 안내 페이지 (Cloudflare Workers + 정적 파일)
-// 배포: GitHub main 에 push 하면 Cloudflare(Workers Builds)가 이 설정으로 자동 배포 (PC 에 wrangler 설치 불필요)
+// 배포: 이 폴더에서 deploy.bat 더블클릭 (이 폴더의 wrangler 사용, package.json)
 {
   "name": "kimbbob-home",
   "main": "src/index.js",
