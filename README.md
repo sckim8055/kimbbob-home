@@ -9,13 +9,12 @@ PC 가 꺼져 있어도 안내 페이지는 열리고, 각 서비스가 지금 �
 | `public/guides/*.html` | 서비스별 상세 사용 방법 |
 | `public/assets/` | 공통 CSS·JS (상태 표시, 계정 복사 버튼, 목차 자동 생성) |
 | `src/index.js` | `/api/status` (서비스 확인 주소는 맨 위 `CHECKS`) |
-| `wrangler.jsonc` | Worker 설정. 사용자 지정 도메인 `kimbbob.xyz` |
+| `wrangler.jsonc` | Worker 설정(Cloudflare 가 빌드 때 읽음). 사용자 지정 도메인 `kimbbob.xyz` |
 
 ## 올리기
 
-`deploy.bat` 더블클릭. 처음 한 번은 이 폴더에 wrangler 를 설치(`npm ci`)하고, 이후에는 바로 `wrangler deploy` 한다. 바꾼 뒤 다시 실행하면 바로 반영된다.
-
-wrangler 는 `package.json` 에 버전을 고정해 이 폴더에만 설치한다 (다른 프로젝트 폴더에 기대지 않음). 작업 규칙은 `CLAUDE.md` 참고.
+GitHub `main` 에 push 하면 Cloudflare 가 자동으로 배포한다 (Workers Builds). PC 에는 wrangler·node_modules 가 필요 없다.
+설정은 `wrangler.jsonc` 를 Cloudflare 가 읽어 쓰므로 이 파일은 지우지 않는다. 작업 규칙은 `CLAUDE.md` 참고.
 
 ## 시연 계정 관리
 
